@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 1 – Diagnos – nivå 1</title>
+<meta name="claude:search" content="En interaktiv diagnos i matematik för årskurs 8 efter första lektionen i ett elevcafé-projekt. Eleven räknar på papper, skriver in svar, får ledtrådar och lösningar och ser till sist ett resultat per område. Handlar om inköp, styckpris, relativ frekvens, kostnad per portion, recept och budget. Liknar ett självrättande övningsprov eller ett formativt quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1f26);--ink:light-dark(#1b2a33,#e8f1f2);--mut:light-dark(#5b7c87,#9db6bd);--band:light-dark(#12404f,#0a2c37);--card:light-dark(#eaf4f4,#16323b);--yel:#ffd23f;--acc:light-dark(#c4502f,#f08a6c);--ok:light-dark(#1f7a5a,#5fd3a6);--okbg:light-dark(#e0f3ea,#123a2e);--badbg:light-dark(#fdeae4,#3a1f18);--line:light-dark(#c9d7da,#2b4a53)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 22px}
+header h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:#cfe3e6;max-width:62ch}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.how span{background:#1e5a6b;border-radius:999px;padding:6px 14px;font-size:15px}
+.how b{color:var(--yel)}
+.fs{margin-top:16px}.fsmsg{font-size:15px;color:#cfe3e6}
+:fullscreen{overflow-y:auto}:fullscreen body{font-size:19px}
+</style>
+<header><div class="wrap">
+<h1>Lektion 1 – Diagnos – nivå 1</h1>
+<p>Elevcaféet: inköp, styckpris och relativ frekvens. Räkna på papper. Skriv sedan in ditt svar här.</p>
+<div class="how"><span><b>1</b> Räkna på papper</span><span><b>2</b> Skriv svaret</span><span><b>3</b> Två försök – sedan visas lösningen</span></div>
+<button class="btn y fs" id="fs">Helskärm</button> <span id="fsmsg" class="fsmsg"></span>
+</div></header>
+
+<style>
+#start{padding:26px 0}
+#start label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:100%;max-width:320px;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:17px}
+input:focus,button:focus-visible,textarea:focus{outline:3px solid var(--yel);outline-offset:2px}
+.btn{min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:600;cursor:pointer}
+.btn.y{background:var(--yel);color:#1b2a33}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.tip{color:var(--mut);font-size:15px;margin-top:10px}
+</style>
+<style>
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 6px}
+.lv button{text-align:left;padding:16px 18px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;min-height:110px}
+.lv button b{display:block;font-size:22px;margin-bottom:4px}
+.lv button.sel{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.help{background:var(--bg);border-left:0;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:16px;border:2px dashed var(--line)}
+</style>
+<section id="start" class="wrap">
+<label for="namn">Ditt namn</label>
+<div class="row"><input type="text" id="namn" autocomplete="off" placeholder="Förnamn och efternamn"></div>
+
+<div class="row" style="margin-top:12px"><button class="btn y" id="go">Starta</button></div>
+<p class="tip">Miniräknare får användas. Skriv decimaltal med komma, till exempel 4,20.</p>
+<p class="tip"><b>Obs!</b> Sidan räknar hur många gånger du lämnar helskärm eller byter flik. Det syns för din lärare i resultatet. Stanna på den här sidan tills du är klar.</p>
+</section>
+
+<style>
+#quiz{display:none;padding:22px 0 40px}
+.prog{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.prog button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;padding:0;font-size:14px}
+.prog button.cur{border-color:var(--band);background:var(--band);color:#fff}
+.prog button.r2{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog button.r1{background:var(--yel);border-color:var(--yel);color:#1b2a33}
+.prog button.r0{background:var(--acc);border-color:var(--acc);color:#fff}
+.q{background:var(--card);border-radius:16px;padding:22px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.q h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.q .txt p{margin:0 0 8px}
+.part{margin:14px 0 0}
+.part label{display:block;font-weight:600;margin-bottom:6px}
+.ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ans input{max-width:180px}
+.unit{color:var(--mut)}
+.mc{display:grid;gap:8px;margin-top:12px}
+.mc button{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.mc button.sel{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--okbg)}
+.fb.bad{display:block;background:var(--badbg)}
+.fb b{display:block;margin-bottom:2px}
+textarea{width:100%;min-height:90px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+</style>
+<section id="quiz" class="wrap">
+<div class="prog" id="prog"></div>
+<div class="q" id="q"></div>
+<div class="nav"><button class="btn g" id="prev">Föregående</button><button class="btn" id="next">Nästa</button></div>
+</section>
+
+<style>
+#res{display:none;padding:22px 0 40px}
+#res h2{font-size:32px;line-height:1.1;margin:0 0 6px}
+.areas{display:grid;gap:10px;margin:18px 0}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;align-items:center}
+.ar .bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.ar .bar i{display:block;height:100%;background:var(--ok)}
+.ar .bar i.mid{background:var(--yel)}.ar .bar i.low{background:var(--acc)}
+.ar span:nth-child(2){text-align:right;font-weight:600}
+.train{background:var(--card);border-radius:16px;padding:18px 20px}
+.train h3{margin:0 0 8px;font-size:20px}
+.train ul{margin:0;padding-left:20px}
+.code{margin-top:18px;background:var(--band);color:#fff;border-radius:16px;padding:18px 20px}
+.code pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px;font:15px/1.5 ui-monospace,monospace}
+</style>
+<style>
+.card{border:3px solid var(--band);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.card .who{font-size:24px;font-weight:700}
+.card .meta{color:var(--mut);font-size:15px}
+.card .big{font-size:40px;font-weight:700;line-height:1;margin:10px 0 4px}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin:10px 0}
+.marks div{border-radius:8px;text-align:center;padding:4px 0;font-weight:600;font-size:15px;color:#fff}
+.marks .m2{background:var(--ok)}.marks .m1{background:var(--yel);color:#1b2a33}.marks .m0{background:var(--acc)}.marks .mx{background:var(--line);color:var(--ink)}
+.card .areas{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 22px;margin:8px 0;font-size:15px}
+.card .ar .bar{height:8px}
+.card .big{font-size:34px}
+.watch{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:4px}
+.shot{margin-top:16px;background:var(--card);border-radius:16px;padding:16px 20px}
+.shot h3{margin:0 0 6px;font-size:20px}
+.shot ol{margin:0;padding-left:22px}
+kbd{border:2px solid var(--line);border-radius:6px;padding:0 6px;font:inherit;font-size:15px}
+</style>
+<section id="res" class="wrap" style="padding-top:14px">
+<div class="card" id="card">
+<div class="top"><span class="who" id="who"></span><span class="meta" id="meta"></span></div>
+<div class="big" id="big"></div>
+<div class="meta">Rätt på första försöket ger 2 poäng (grön), på andra 1 poäng (gul), annars 0 (röd).</div>
+<div class="marks" id="marks"></div>
+<div class="areas" id="areas"></div>
+<div class="watch" id="watch"></div>
+<div id="freeTxt" class="meta"></div>
+</div>
+<div class="shot">
+<h3>Skicka resultatet till din lärare</h3>
+<ol>
+<li>Ta en skärmbild: tryck <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Visa fönster</kbd> och dra en ruta runt resultatkortet. (Hela skärmen: <kbd>Ctrl</kbd> + <kbd>Visa fönster</kbd>.)</li>
+<li>Bilden sparas i mappen Nedladdningar.</li>
+<li>Öppna uppgiften i Classroom, välj <b>Lägg till eller skapa</b> → <b>Fil</b> och välj bilden. Klicka på <b>Lämna in</b>.</li>
+</ol>
+</div>
+<div class="train" style="margin-top:16px"><h3>Det här kan du träna mer på</h3><ul id="train"></ul></div>
+<div class="code"><b>Om skärmbilden inte fungerar: kopiera texten i stället</b><pre id="codeTxt"></pre><button class="btn y" id="copy">Kopiera resultatet</button> <span id="copied"></span></div>
+<div class="nav"><button class="btn g" id="back">Tillbaka till uppgifterna</button></div>
+</section>
+
+<style>
+#larare{display:none;padding:22px 0 40px}
+#larare h2{font-size:30px;margin:0 0 8px}
+#larare table{width:100%;border-collapse:collapse;font-size:15px}
+#larare th,#larare td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+#larare th{background:var(--card)}
+</style>
+<section id="larare" class="wrap">
+<h2>Lärarvy: facit</h2>
+<p class="tip">Öppna sidan med #larare i slutet av länken för att se den här vyn. Eleverna ser lösningen först efter två försök.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nr</th><th>Område</th><th>Svar</th><th>Lösning</th></tr></thead><tbody id="facit"></tbody></table></div>
+</section>
+
+<script>
+{
+const SETS = {d:{name:'Diagnos – nivå 1',Q:[
+ {d:'A',o:'sp',h:'Capri-Sun',t:'<p>Ett 40-pack Capri-Sun kostar <b>168 kr</b>.</p>',p:[{l:'Vad kostar en Capri-Sun?',u:'kr',a:4.2}],hint:'Styckpris = totalpris ÷ antal.',sol:'168 ÷ 40 = 4,20 kr'},
+ {d:'A',o:'sp',h:'Pizza',t:'<p>Ett 10-pack fryst pizza kostar <b>230 kr</b>. Varje pizza delas i <b>4 bitar</b>.</p>',p:[{l:'a) Vad kostar en pizza?',u:'kr',a:23},{l:'b) Vad kostar en bit?',u:'kr',a:5.75}],hint:'Räkna först pris per pizza. Dela sedan med antalet bitar.',sol:'230 ÷ 10 = 23 kr per pizza. 23 ÷ 4 = 5,75 kr per bit.'},
+ {d:'A',o:'rf',h:'Enkäten',t:'<p><b>80 elever</b> svarade på enkäten. <b>24</b> av dem ville helst ha toast.</p>',p:[{l:'a) Vad är den relativa frekvensen i decimalform?',u:'',a:0.3},{l:'b) Hur många procent är det?',u:'%',a:30}],hint:'Relativ frekvens = frekvens ÷ totalt antal. Svaret är ett tal mellan 0 och 1.',sol:'24 ÷ 80 = 0,30 = 30 %'},
+ {d:'A',o:'rf',h:'Hur många?',t:'<p>Den relativa frekvensen för nudlar var <b>0,15</b>. <b>80 elever</b> svarade.</p>',p:[{l:'Hur många elever ville ha nudlar?',u:'elever',a:12}],hint:'Räkna baklänges: relativ frekvens · totalt antal.',sol:'0,15 · 80 = 12 elever'},
+ {d:'A',o:'rf',h:'Prognos',t:'<p>Caféet räknar med att sälja <b>300 varor</b> en vecka. Den relativa frekvensen för toast är <b>0,30</b>.</p>',p:[{l:'Hur många toastar ska caféet räkna med?',u:'st',a:90}],hint:'Använd den relativa frekvensen som andel av alla varor.',sol:'0,30 · 300 = 90 toastar'},
+ {d:'B',o:'po',h:'Pris per gram',t:'<p>Ett paket ost på <b>800 g</b> kostar <b>96 kr</b>.</p>',p:[{l:'a) Vad kostar 1 g ost?',u:'kr/g',a:0.12},{l:'b) Vad kostar 25 g ost?',u:'kr',a:3}],hint:'Pris per gram = pris ÷ antal gram. Multiplicera sedan med 25.',sol:'96 ÷ 800 = 0,12 kr/g. 25 · 0,12 = 3,00 kr.'},
+ {d:'B',o:'po',h:'En toast',t:'<p>1 toast = <b>2 skivor bröd + 25 g ost + 10 g matfett</b>.</p><p>Bröd: 120 kr för 100 skivor. Ost: 0,12 kr/g. Matfett: 40 kr för 500 g.</p>',p:[{l:'Vad kostar en toast att göra?',u:'kr',a:6.2}],hint:'Räkna varje del för sig: brödet, osten och matfettet. Addera sedan.',sol:'Bröd: 120 ÷ 100 = 1,20 kr · 2 = 2,40 kr. Ost: 25 · 0,12 = 3,00 kr. Matfett: 40 ÷ 500 = 0,08 kr/g · 10 = 0,80 kr. Summa: 6,20 kr.'},
+ {d:'B',o:'po',h:'En nudelportion',t:'<p>1 portion = <b>nudlar + skål + gaffel</b>.</p><p>Nudlar: 30-pack för 135 kr. Skålar: 50-pack för 30 kr. Gafflar: 100-pack för 40 kr.</p>',p:[{l:'Vad kostar en portion?',u:'kr',a:5.5}],hint:'Räkna styckpriset för nudlar, skål och gaffel. Addera.',sol:'135 ÷ 30 = 4,50 kr. 30 ÷ 50 = 0,60 kr. 40 ÷ 100 = 0,40 kr. Summa: 5,50 kr.'},
+ {d:'B',o:'sp',h:'Jämförpris',t:'<p>Ost A: <b>500 g för 64 kr</b>. Ost B: <b>1 kg för 115 kr</b>.</p>',p:[{l:'a) Vad är jämförpriset för ost A?',u:'kr/kg',a:128}],mc:{l:'b) Vilken ost är billigast per kilo?',o:['Ost A','Ost B','De kostar lika mycket'],c:1},hint:'500 g är ett halvt kilo. Vad kostar då 1 kg?',sol:'64 · 2 = 128 kr/kg. Ost B kostar 115 kr/kg och är billigast per kilo.'},
+ {d:'B',o:'re',h:'Ägg till kladdkaka',t:'<p>En kladdkaka kräver <b>2 ägg</b>. Ägg säljs i förpackningar med <b>12 ägg</b>. Ni ska baka <b>7 kakor</b>.</p>',p:[{l:'a) Hur många ägg behövs?',u:'ägg',a:14},{l:'b) Hur många förpackningar måste ni köpa?',u:'st',a:2}],hint:'Ni kan bara köpa hela förpackningar. Räcker en förpackning?',sol:'7 · 2 = 14 ägg. En förpackning räcker till 12 ägg, så ni måste köpa 2 förpackningar.'},
+ {d:'B',o:'re',h:'En bit kladdkaka',t:'<p>Det kostar <b>30 kr</b> att baka en kladdkaka. Den delas i <b>12 bitar</b>.</p>',p:[{l:'Vad kostar en bit?',u:'kr',a:2.5}],hint:'Dela kostnaden för hela kakan med antalet bitar.',sol:'30 ÷ 12 = 2,50 kr'},
+ {d:'C',o:'bu',h:'Inköpslistan',t:'<p>Budget: <b>1 800 kr</b>. Inköpslista:</p><p>3 st bröd à 120 kr · 2 st ost à 99 kr · 2 st pizzakartong à 240 kr · 3 st nudelkartong à 135 kr · 1 st Capri-Sun 40-pack à 176 kr</p>',p:[{l:'a) Vad kostar allt tillsammans?',u:'kr',a:1619},{l:'b) Hur mycket finns kvar av budgeten?',u:'kr',a:181}],hint:'Räkna varje rad (antal · pris). Addera. Dra sedan summan från 1 800 kr.',sol:'360 + 198 + 480 + 405 + 176 = 1 619 kr. 1 800 − 1 619 = 181 kr kvar.'},
+ {d:'C',o:'bu',h:'Överslag',t:'<p>Ni köper 4 st Capri-Sun 10-pack för <b>59 kr</b> styck och 3 st ost för <b>99 kr</b> styck. Räkna inte exakt – gör ett överslag.</p>',mc:{l:'Ungefär hur mycket kostar det?',o:['Ca 400 kr','Ca 540 kr','Ca 700 kr'],c:1},hint:'Avrunda: 59 ≈ 60 och 99 ≈ 100.',sol:'4 · 60 + 3 · 100 = 240 + 300 = 540 kr. (Exakt: 533 kr.)'},
+ {d:'C',o:'rs',h:'Kladdkaka på fredag',t:'<p>Kladdkaka säljs <b>bara på fredagar</b>. Enkäten säger att den relativa frekvensen för kladdkaka är 0,10. Caféet säljer ca 400 varor i veckan och ca 100 varor en fredag.</p>',mc:{l:'Hur många bitar är rimligt att baka till en fredag?',o:['40 bitar, eftersom 0,10 · 400 = 40','Ca 10–30 bitar: 0,10 · 100 = 10, men fler kan vilja köpa eftersom kakan bara finns på fredagar','100 bitar, så att den inte tar slut'],c:1},free:'Förklara med egna ord varför du valde det svaret.',hint:'Kakan säljs bara en dag. Vilken prognos gäller för en enda dag?',sol:'Veckoprognosen (40 bitar) gäller fem dagar, men kakan säljs en dag. 0,10 · 100 ≈ 10 bitar per fredag. Eftersom kakan bara finns på fredagar kan fler köpa den då, så 1–3 kakor (12–36 bitar) är rimligt. 100 bitar ger mycket svinn.'},
+ {d:'C',o:'rs',h:'Storpack',t:'<p>Storpack har oftast lägst styckpris. Men det är inte alltid det bästa valet.</p>',mc:{l:'När är storpack INTE det bästa valet?',o:['När varan håller länge och vi säljer mycket av den','När varan blir dålig innan vi hinner sälja den','När styckpriset är lägre än för små förpackningar'],c:1},hint:'Tänk på svinn och hållbarhet.',sol:'Om varan blir dålig innan den säljs blir det svinn. Då kan det bli dyrare än att köpa mindre förpackningar.'}
+]}};
+const AREAS = {sp:'Styckpris och jämförpris',rf:'Relativ frekvens och prognos',po:'Kostnad per portion',re:'Recept och hela förpackningar',bu:'Budget och överslag',rs:'Resonemang om inköp'};
+const TRAIN = {sp:'Räkna styckpris: totalpris ÷ antal. Jämförpris: pris per kg.',rf:'Relativ frekvens = frekvens ÷ totalt antal. Baklänges: relativ frekvens · totalt antal.',po:'Räkna pris per gram eller per styck för varje del och addera.',re:'Multiplicera receptet och avrunda till hela förpackningar.',bu:'Räkna antal · pris för varje rad och gör ett överslag för att kontrollera.',rs:'Tänk på hållbarhet, svinn och att kladdkakan bara säljs en dag.'};
+
+const KEY = 'elevcafe-l1-diagnos_niva1';
+let st = {name:'', lv:'', data:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.data) st = s; else if (s && s.r) st = {name:s.name || '', lv:'ordinarie', data:{ordinarie:{cur:s.cur || 0, r:s.r}}}; } catch (e) {}
+st.lv = 'd';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
+const num = v => { const t = String(v).replace(/\s/g, '').replace(',', '.').replace(/[^0-9.\-]/g, ''); return t === '' ? NaN : Number(t); };
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.011, Math.abs(a) * 0.002);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D = () => st.data[st.lv] || (st.data[st.lv] = {cur:0, r:{}, fsOut:0, tabOut:0});
+const QS = () => SETS[st.lv].Q;
+function rec(i) { const r = D().r; return r[i] || (r[i] = {tries:0, done:false, score:null, vals:{}, mc:null, free:''}); }
+
+function render() {
+  const Q = QS(), d = D(), i = d.cur, q = Q[i], r = rec(i);
+  $('prog').innerHTML = Q.map((x, k) => { const s = d.r[k]; const c = k === i ? 'cur' : (s && s.done ? 'r' + s.score : ''); return `<button class="${c}" data-k="${k}" aria-label="Uppgift ${k + 1}">${k + 1}</button>`; }).join('');
+  const parts = (q.p || []).map((p, j) => `<div class="part"><label for="in${j}">${p.l}</label><div class="ans"><input type="text" inputmode="decimal" id="in${j}" value="${esc(r.vals[j] || '')}" ${r.done ? 'disabled' : ''}><span class="unit">${p.u}</span></div></div>`).join('');
+  const mc = q.mc ? `<div class="part"><label>${q.mc.l}</label><div class="mc">${q.mc.o.map((o, j) => `<button data-mc="${j}" class="${r.mc === j ? 'sel' : ''}" ${r.done ? 'disabled' : ''}>${o}</button>`).join('')}</div></div>` : '';
+  const free = q.free ? `<div class="part"><label for="free">${q.free}</label><textarea id="free">${esc(r.free || '')}</textarea></div>` : '';
+  let fb = '';
+  if (r.done) fb = r.score > 0 ? `<div class="fb ok"><b>${r.score === 2 ? 'Rätt!' : 'Rätt på andra försöket.'}</b>${q.sol}</div>` : `<div class="fb bad"><b>Så här kan du räkna:</b>${q.sol}</div>`;
+  else if (r.tries === 1) fb = `<div class="fb bad"><b>Inte riktigt. Försök igen.</b>Ledtråd: ${q.hint}</div>`;
+  $('q').innerHTML = `<span class="tag">${SETS[st.lv].name} · Del ${q.d} · Uppgift ${i + 1} av ${Q.length}</span><h2>${q.h}</h2>${q.help ? `<div class="help"><b>Kom ihåg:</b> ${q.help}</div>` : ''}<div class="txt">${q.t}</div>${parts}${mc}${free}
+    <div class="row" style="margin-top:16px"><button class="btn y" id="check" ${r.done ? 'disabled' : ''}>Kontrollera</button><span class="tip" id="msg"></span></div>${fb}`;
+  $('prev').disabled = i === 0;
+  $('next').textContent = i === Q.length - 1 ? 'Visa resultat' : 'Nästa';
+}
+
+function check() {
+  const q = QS()[D().cur], r = rec(D().cur);
+  const vals = (q.p || []).map((p, j) => $('in' + j).value);
+  vals.forEach((v, j) => r.vals[j] = v);
+  if (q.free) r.free = $('free').value;
+  if (vals.some(v => v.trim() === '') || (q.mc && r.mc === null)) { $('msg').textContent = 'Svara på alla delar först.'; save(); return; }
+  let ok = (q.p || []).every((p, j) => near(num(vals[j]), p.a));
+  if (q.mc) ok = ok && r.mc === q.mc.c;
+  r.tries++;
+  if (ok) { r.done = true; r.score = r.tries === 1 ? 2 : 1; }
+  else if (r.tries >= 2) { r.done = true; r.score = 0; }
+  save(); render();
+}
+
+function results() {
+  const Q = QS(), d = D(), tot = {}, got = {};
+  Q.forEach((q, k) => { tot[q.o] = (tot[q.o] || 0) + 2; got[q.o] = (got[q.o] || 0) + ((d.r[k] && d.r[k].score) || 0); });
+  const sum = Object.values(got).reduce((a, b) => a + b, 0), max = Q.length * 2;
+  const unans = Q.filter((q, k) => !(d.r[k] && d.r[k].done)).length;
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  if (!d.finished) { d.finished = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} kl. ${pad(now.getHours())}.${pad(now.getMinutes())}`; save(); }
+  $('who').textContent = st.name || 'Utan namn';
+  $('meta').textContent = `Lektion 1 · ${SETS[st.lv].name} · ${d.finished}`;
+  $('big').textContent = `${sum} av ${max} poäng` + (unans ? ` · ${unans} ej klara` : '');
+  $('marks').innerHTML = Q.map((q, k) => { const s = d.r[k]; const c = s && s.done ? 'm' + s.score : 'mx'; const t = s && s.done ? ['✗', '½', '✓'][s.score] : '–'; return `<div class="${c}">${k + 1} ${t}</div>`; }).join('');
+  const keys = Object.keys(AREAS).filter(o => tot[o]);
+  $('areas').innerHTML = keys.map(o => { const p = Math.round(got[o] / tot[o] * 100); const c = p >= 75 ? '' : p >= 50 ? 'mid' : 'low'; return `<div class="ar"><span>${AREAS[o]}</span><span>${got[o]}/${tot[o]}</span><div class="bar"><i class="${c}" style="width:${p}%"></i></div></div>`; }).join('');
+  $('watch').innerHTML = `<span>Lämnade helskärm: <b>${d.fsOut || 0}</b></span><span>Bytte flik eller fönster: <b>${d.tabOut || 0}</b></span>`;
+  $('freeTxt').textContent = Q.map((q, k) => q.free && d.r[k] && d.r[k].free ? `Uppgift ${k + 1}, förklaring: ${d.r[k].free.trim()}` : '').filter(Boolean).join(' · ');
+  const weak = keys.filter(o => got[o] / tot[o] < 0.75);
+  $('train').innerHTML = weak.length ? weak.map(o => `<li><b>${AREAS[o]}:</b> ${TRAIN[o]}</li>`).join('') : '<li>Bra jobbat – du klarar alla områden. Prova att förklara en lösning för en kompis.</li>';
+  const marks = Q.map((q, k) => { const s = d.r[k]; return (k + 1) + ':' + (s && s.done ? ['✗', '½', '✓'][s.score] : '–'); }).join(' ');
+  const free = Q.map((q, k) => q.free && d.r[k] && d.r[k].free ? `\nUppgift ${k + 1}, förklaring: ${d.r[k].free.trim()}` : '').join('');
+  $('codeTxt').textContent = `Lektion 1 · ${SETS[st.lv].name} · ${st.name || 'Utan namn'} · ${d.finished} · ${sum}/${max}\n${marks}\nLämnade helskärm: ${d.fsOut || 0} gånger · Bytte flik eller fönster: ${d.tabOut || 0} gånger${free}`;
+  show('res');
+}
+
+function show(view) {
+  ['start', 'quiz', 'res', 'larare'].forEach(v => $(v).style.display = v === view ? 'block' : 'none');
+  document.querySelector('header').style.display = view === 'res' ? 'none' : '';
+  if (view === 'quiz') render();
+  if (view === 'start') pick(st.lv);
+  window.scrollTo(0, 0);
+}
+function pick() {}
+
+$('namn').value = st.name || '';
+$('go').addEventListener('click', () => { if (!SETS[st.lv]) return; st.name = $('namn').value.trim(); save(); show('quiz'); });
+$('prog').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; D().cur = +b.dataset.k; save(); render(); });
+$('q').addEventListener('click', e => {
+  const m = e.target.closest('[data-mc]');
+  if (m) { const q = QS()[D().cur], r = rec(D().cur); r.mc = +m.dataset.mc; (q.p || []).forEach((p, j) => r.vals[j] = $('in' + j).value); if (q.free) r.free = $('free').value; save(); render(); return; }
+  if (e.target.id === 'check') check();
+});
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') check(); });
+$('q').addEventListener('input', e => { if (e.target.id === 'free') { rec(D().cur).free = e.target.value; save(); } });
+$('prev').addEventListener('click', () => { if (D().cur > 0) { D().cur--; save(); render(); } });
+$('next').addEventListener('click', () => { if (D().cur < QS().length - 1) { D().cur++; save(); render(); } else results(); });
+$('back').addEventListener('click', () => show('quiz'));
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('codeTxt').textContent); $('copied').textContent = 'Kopierat!'; } catch (e) { $('copied').textContent = 'Markera texten och kopiera den själv.'; } });
+$('fs').addEventListener('click', async () => {
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+  catch (e) { $('fsmsg').textContent = 'Helskärm fungerar inte här. På Chromebook: tryck på helskärmstangenten (rutan med hörn, ovanför 4 och 5).'; }
+});
+const inQuiz = () => $('quiz').style.display === 'block' && SETS[st.lv];
+document.addEventListener('fullscreenchange', () => {
+  $('fs').textContent = document.fullscreenElement ? 'Avsluta helskärm' : 'Helskärm';
+  if (!document.fullscreenElement && inQuiz()) { const d = D(); d.fsOut = (d.fsOut || 0) + 1; save(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && inQuiz()) { const d = D(); d.tabOut = (d.tabOut || 0) + 1; save(); } });
+
+$('facit').innerHTML = Object.values(SETS).map(S => `<tr><td colspan="4"><b>${S.name}</b></td></tr>` + S.Q.map((q, k) => `<tr><td>${k + 1} (${q.d})</td><td>${AREAS[q.o]}</td><td>${[...(q.p || []).map(p => fmt(p.a) + (p.u ? ' ' + p.u : '')), q.mc ? q.mc.o[q.mc.c] : ''].filter(Boolean).join('; ')}</td><td>${q.sol}</td></tr>`).join('')).join('');
+
+const route = () => {
+  const h = location.hash.slice(1);
+  if (h === 'larare') return show('larare');
+  if (SETS[h]) { if (st.lv !== h) { st.lv = h; save(); } return show(D().cur || Object.keys(D().r).length ? 'quiz' : 'start'); }
+  show(st.lv && st.data[st.lv] && Object.keys(st.data[st.lv].r).length ? 'quiz' : 'start');
+};
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
