@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevcaféet – bedömning</title>
+<meta name="claude:search" content="Ett digitalt svarsblad för en individuell bedömning i matematik årskurs 8 kring ett elevcafé. Eleven skriver in svar på 13 uppgifter utan rättning, räknar och motiverar på papper och lämnar sedan in ett kvitto med alla svar som skärmbild. Liknar ett provsvarsblad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1f26);--ink:light-dark(#1b2a33,#e8f1f2);--mut:light-dark(#5b7c87,#9db6bd);--band:light-dark(#12404f,#0a2c37);--card:light-dark(#eaf4f4,#16323b);--yel:#ffd23f;--acc:light-dark(#c4502f,#f08a6c);--ok:light-dark(#1f7a5a,#5fd3a6);--okbg:light-dark(#e0f3ea,#123a2e);--badbg:light-dark(#fdeae4,#3a1f18);--line:light-dark(#c9d7da,#2b4a53)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:24px 0 20px}
+header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:#cfe3e6;max-width:64ch}
+.fs{margin-top:14px}.fsmsg{font-size:15px;color:#cfe3e6}
+:fullscreen{overflow-y:auto}
+section{padding:22px 0 40px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:100%;max-width:340px;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:17px}
+input:focus,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:600;cursor:pointer}
+.btn.y{background:var(--yel);color:#1b2a33}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.tip{color:var(--mut);font-size:15px}
+.rules{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:18px}
+.rules ul{margin:6px 0 0;padding-left:22px}
+.prog{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.prog button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;padding:0;font-size:14px}
+.prog button.cur{border-color:var(--band);background:var(--band);color:#fff}
+.prog button.has{border-color:var(--band)}
+.q{background:var(--card);border-radius:16px;padding:22px}
+.tag{font-size:14px;font-weight:600;color:var(--mut)}
+.q h2{font-size:24px;margin:4px 0 10px}
+.part{margin-top:14px}
+.ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.unit{color:var(--mut)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:46px;padding:8px 18px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.ch button.sel{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.paper{margin-top:14px;font-size:15px;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.card{border:3px solid var(--band);border-radius:18px;padding:16px 18px}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.card .who{font-size:22px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;margin:10px 0;font-size:14px}
+.grid div{border-bottom:1px solid var(--line);padding:2px 0;overflow-wrap:anywhere}
+.grid b{display:inline-block;min-width:2.4em}
+.shot{margin-top:14px;background:var(--card);border-radius:16px;padding:14px 18px}
+.shot ol{margin:4px 0 0;padding-left:22px}
+kbd{border:2px solid var(--line);border-radius:6px;padding:0 6px;font:inherit;font-size:15px}
+.dlg{background:var(--badbg);border-radius:12px;padding:14px 16px;margin-top:14px;display:none}
+</style>
+<header><div class="wrap">
+<h1>Elevcaféet – bedömning</h1>
+<p>Individuell bedömning. Skriv dina svar här. Skriv alla uträkningar och motiveringar på papper och lämna in pappret.</p>
+<button class="btn y fs" id="fs">Helskärm</button> <span id="fsmsg" class="fsmsg"></span>
+</div></header>
+
+<section id="start" class="wrap">
+<label for="namn">Ditt namn</label>
+<div class="row"><input type="text" id="namn" autocomplete="off" placeholder="Förnamn och efternamn"><button class="btn y" id="go">Starta</button></div>
+<div class="rules"><b>Så gör du</b><ul>
+<li>Du arbetar själv. Du har 40 minuter.</li>
+<li>Miniräknare och ordbanken från lektionerna är tillåtna.</li>
+<li>Du får inget facit här. Svaren rättas av din lärare.</li>
+<li>Skriv uppgiftens nummer, uträkning och motivering på papperet. Ett svar utan uträkning visar inte så mycket av vad du kan.</li>
+<li>Sidan räknar hur många gånger du lämnar helskärm eller byter flik. Det syns för din lärare.</li>
+</ul></div>
+</section>
+
+<section id="quiz" class="wrap" style="display:none">
+<div class="prog" id="prog"></div>
+<div class="q" id="q"></div>
+<div class="nav"><button class="btn g" id="prev">Föregående</button><button class="btn" id="next">Nästa</button></div>
+<div class="dlg" id="dlg"><b>Vill du lämna in?</b> <span id="dlgTxt"></span> Efter inlämning kan du inte ändra dina svar.<div class="row" style="margin-top:10px"><button class="btn y" id="yes">Ja, lämna in</button><button class="btn g" id="no">Nej, fortsätt</button></div></div>
+</section>
+
+<section id="res" class="wrap" style="display:none;padding-top:14px">
+<div class="card">
+<div class="top"><span class="who" id="who"></span><span class="tip" id="meta"></span></div>
+<div class="grid" id="grid"></div>
+<div class="tip" id="watch"></div>
+</div>
+<div class="shot"><b>Skicka till din lärare</b><ol>
+<li>Ta en skärmbild: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Visa fönster</kbd> och dra en ruta runt kortet.</li>
+<li>Öppna uppgiften i Classroom → <b>Lägg till eller skapa</b> → <b>Fil</b> → välj bilden → <b>Lämna in</b>.</li>
+<li>Lämna papperet med uträkningar till din lärare.</li>
+</ol></div>
+</section>
+
+<script>
+{
+const Q = [
+ {d:'A',h:'Pizza',t:'Caféet köper ett 10-pack fryst pizza för 240 kr. Varje pizza delas i 4 bitar.',p:[['1a','Vad kostar en pizza?','kr'],['1b','Vad kostar en bit?','kr']]},
+ {d:'A',h:'Växel',t:'Amir köper en toast (12 kr) och en Capri-Sun (8 kr). Han betalar med en 50-kronorssedel.',p:[['2','Hur mycket får han tillbaka?','kr']]},
+ {d:'A',h:'Vinst',t:'En vecka är omsättningen 1 200 kr. Varukostnaden är 720 kr.',p:[['3','Hur stor är vinsten?','kr']]},
+ {d:'A',h:'Capri-Sun',t:'Capri-Sun köps in för 4,40 kr/st och säljs för 8 kr.',p:[['4a','Vinst per Capri-Sun?','kr'],['4b','Vinst för ett helt 40-pack?','kr']]},
+ {d:'A',h:'Förmiddagen',t:'Så många varor såldes på förmiddagen under en vecka: 30, 36, 28, 41, 35.',p:[['5a','Medelvärde?',''],['5b','Median?','']]},
+ {d:'A',h:'Relativ frekvens',t:'En dag såldes 80 varor: toast 20, pizza 16, Capri-Sun 12, kladdkaka 8, nudlar 24.',p:[['6a','Toast – relativ frekvens i decimalform',''],['6b','Pizza – relativ frekvens i decimalform',''],['6c','Capri-Sun – relativ frekvens i decimalform',''],['6d','Kladdkaka – relativ frekvens i decimalform',''],['6e','Nudlar – relativ frekvens i decimalform',''],['6f','Toast – relativ frekvens i bråkform, så enkelt som möjligt','']]},
+ {d:'B',h:'Snabbnudlar',t:'Alternativ A: 5-pack för 29 kr. Alternativ B: 30-pack för 120 kr. I enkäten valde 24 av 120 elever nudlar. Caféet räknar med 400 varor första veckan.',p:[['7a','Styckpris A och B? (t.ex. "A: … kr, B: … kr")',''],['7b','Hur många nudelportioner första veckan?','st'],['7c','Vad ska caféet köpa? (t.ex. "2 B + 1 A")','']]},
+ {d:'B',h:'Vinstmarginal',t:'Capri-Sun köps in för 4,40 kr och säljs för 8 kr. Leverantören höjer inköpspriset med 15 %.',p:[['8a','Vinstmarginal före höjningen?','%'],['8b','Nytt inköpspris?','kr'],['8c','Ny vinstmarginal (en decimal)?','%']]},
+ {d:'B',h:'Algebra',t:'En nudelportion kostar 4,80 kr och säljs för 10 kr. Lina skriver uttrycket V = 10x − 4,80.',p:[['9a','Uttryck för vinsten V kr för x portioner',''],['9b','Antal portioner för 156 kr i vinst?','st'],['9c','Vad är fel i Linas uttryck? (kort – förklara mer på papperet)','']]},
+ {d:'B',h:'Fördelning',t:'Vecka 1 är vinsten 640 kr. 25 % återinvesteras, resten sparas. Vecka 2 är vinsten 720 kr.',p:[['10a','Återinvesteras vecka 1?','kr'],['10b','Sparas vecka 1?','kr'],['10c','Ökning av vinsten i procent?','%']]},
+ {d:'C',h:'Sparmål',t:'Klassen vill spara 9 000 kr på 75 skoldagar. 20 % av vinsten återinvesteras. Medelvinsten per såld vara är 3,75 kr. En exempelvecka såldes i genomsnitt 110 varor per dag.',p:[['11a','Hur många varor måste caféet sälja per dag?','st']],c:['11b','Är sparmålet rimligt?',['Ja','Nej']]},
+ {d:'C',h:'Pris på pizzabit',t:'En pizzabit kostar 6 kr. För 10 kr säljs 40 bitar per dag, för 12 kr 30 bitar och för 15 kr 18 bitar.',p:[['12a','Vinst per dag vid 10 kr','kr'],['12b','Vinst per dag vid 12 kr','kr'],['12c','Vinst per dag vid 15 kr','kr']],c:['12d','Vilket pris rekommenderar du?',['10 kr','12 kr','15 kr']]},
+ {d:'C',h:'Bemanning',t:'Förmiddagen (20 min) sålde i genomsnitt 45 varor per dag. Lunchen (40 min) 84 varor. Påstående: "Det är mest att göra i kassan på lunchen, så där ska flest elever arbeta."',p:[['13a','Varor per minut på förmiddagen?',''],['13b','Varor per minut på lunchen?','']],c:['13c','Håller du med påståendet?',['Ja','Nej','Delvis']]}
+];
+const KEY = 'elevcafe-bedomning';
+let st = {name:'', cur:0, a:{}, fsOut:0, tabOut:0, done:'', started:''};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a) st = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids = q => [...q.p.map(p => p[0]), ...(q.c ? [q.c[0]] : [])];
+const answered = q => ids(q).some(id => (st.a[id] || '').trim());
+const stamp = () => { const n = new Date(), p = x => String(x).padStart(2, '0'); return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())} kl. ${p(n.getHours())}.${p(n.getMinutes())}`; };
+
+function render() {
+  const q = Q[st.cur];
+  $('prog').innerHTML = Q.map((x, k) => `<button class="${k === st.cur ? 'cur' : answered(x) ? 'has' : ''}" data-k="${k}" aria-label="Uppgift ${k + 1}">${k + 1}</button>`).join('');
+  $('q').innerHTML = `<span class="tag">Del ${q.d} · Uppgift ${st.cur + 1} av ${Q.length}</span><h2>${q.h}</h2><p>${q.t}</p>` +
+    q.p.map(p => `<div class="part"><label for="i${p[0]}">${p[0]}) ${p[1]}</label><div class="ans"><input type="text" id="i${p[0]}" data-id="${p[0]}" value="${esc(st.a[p[0]] || '')}"><span class="unit">${p[2]}</span></div></div>`).join('') +
+    (q.c ? `<div class="part"><label>${q.c[0]}) ${q.c[1]}</label><div class="ch">${q.c[2].map(o => `<button data-c="${q.c[0]}" data-v="${o}" class="${st.a[q.c[0]] === o ? 'sel' : ''}">${o}</button>`).join('')}</div></div>` : '') +
+    `<p class="paper">Skriv uträkning och motivering för uppgift ${st.cur + 1} på papperet.</p>`;
+  $('prev').disabled = st.cur === 0;
+  $('next').textContent = st.cur === Q.length - 1 ? 'Lämna in' : 'Nästa';
+}
+function show(v) { ['start', 'quiz', 'res'].forEach(x => $(x).style.display = x === v ? 'block' : 'none'); document.querySelector('header').style.display = v === 'res' ? 'none' : ''; if (v === 'quiz') render(); if (v === 'res') receipt(); window.scrollTo(0, 0); }
+function receipt() {
+  $('who').textContent = st.name || 'Utan namn';
+  $('meta').textContent = `Elevcaféet – bedömning · startad ${st.started} · inlämnad ${st.done}`;
+  $('grid').innerHTML = Q.flatMap(q => ids(q)).map(id => `<div><b>${id}</b> ${esc((st.a[id] || '–').trim() || '–')}</div>`).join('');
+  $('watch').textContent = `Lämnade helskärm: ${st.fsOut} · Bytte flik eller fönster: ${st.tabOut}`;
+}
+$('namn').value = st.name;
+$('go').addEventListener('click', () => { st.name = $('namn').value.trim(); if (!st.started) st.started = stamp(); save(); show('quiz'); });
+$('prog').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.cur = +b.dataset.k; save(); render(); } });
+$('q').addEventListener('input', e => { if (e.target.dataset.id) { st.a[e.target.dataset.id] = e.target.value; save(); } });
+$('q').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { st.a[b.dataset.c] = b.dataset.v; save(); render(); } });
+$('prev').addEventListener('click', () => { if (st.cur > 0) { st.cur--; save(); render(); } });
+$('next').addEventListener('click', () => {
+  if (st.cur < Q.length - 1) { st.cur++; save(); render(); return; }
+  const miss = Q.filter(q => !answered(q)).map((q, i) => Q.indexOf(q) + 1);
+  $('dlgTxt').textContent = miss.length ? `Du har inte svarat på uppgift ${miss.join(', ')}.` : 'Du har svarat på alla uppgifter.';
+  $('dlg').style.display = 'block';
+});
+$('no').addEventListener('click', () => $('dlg').style.display = 'none');
+$('yes').addEventListener('click', () => { st.done = stamp(); save(); show('res'); });
+$('fs').addEventListener('click', async () => {
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+  catch (e) { $('fsmsg').textContent = 'Helskärm fungerar inte här. På Chromebook: tryck på helskärmstangenten (rutan med hörn, ovanför 4 och 5).'; }
+});
+const inQuiz = () => $('quiz').style.display === 'block';
+document.addEventListener('fullscreenchange', () => { $('fs').textContent = document.fullscreenElement ? 'Avsluta helskärm' : 'Helskärm'; if (!document.fullscreenElement && inQuiz()) { st.fsOut++; save(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && inQuiz()) { st.tabOut++; save(); } });
+show(st.done ? 'res' : (st.name ? 'quiz' : 'start'));
+}
+</script>
+</body>
+</html>
