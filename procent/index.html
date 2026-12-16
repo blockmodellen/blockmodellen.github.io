@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procent med blockmodellen – öva</title>
+<style>
+:root{--bg:#F7F3EA;--ink:#2F3E2E;--gron:#5B8C5A;--lg:#E3EEDC;--gul:#F2C14E;--ly:#FDEBC4;--kor:#E07A5F;--lk:#FBE1D8;--bla:#6A9BC3;--gra:#7A8576}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:18px}
+header{background:linear-gradient(135deg,#2F3E2E,#4B6B49);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:18px}
+header h1{margin:0;font-size:28px}header p{margin:2px 0 0;opacity:.85;font-size:16px}
+.logo{display:flex;gap:3px}.logo i{display:block;width:16px;height:26px;background:#E3EEDC;border-radius:2px}.logo i.h{background:repeating-linear-gradient(45deg,#E07A5F 0 3px,#fff 3px 7px)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 28px;align-items:center}
+nav button{font:inherit;font-weight:700;border:2px solid #C9D9C8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+nav button.akt{background:var(--gron);border-color:var(--gron);color:#fff}nav button.klar::after{content:" ✔";color:var(--gron)}nav button.akt.klar::after{color:#fff}
+nav .grp{display:inline-flex;align-items:center;gap:3px;background:#fff;border:2px solid #DDE6D8;border-radius:999px;padding:3px 4px 3px 10px}
+nav .grp b{margin-right:4px}nav .grp button{padding:3px 10px;font-size:15px;border-width:2px}
+nav .grp button.r1{border-color:#B9D2E6}nav .grp button.r2{border-color:#F0C2B5}
+nav .grp button.r1.akt{background:var(--bla);border-color:var(--bla)}nav .grp button.r2.akt{background:var(--kor);border-color:var(--kor)}
+.tag.par{background:#D6E6F2;color:#3E6E93}.tag.sj{background:#FBE1D8;color:#B5503A}
+nav .sep{width:2px;height:28px;background:#C9D9C8;margin:0 6px}
+main{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:22px;padding:0 28px 28px}
+.kort{background:#fff;border:2px solid #DDE6D8;border-radius:14px;padding:16px}
+.uppg img{max-width:100%;display:block}
+.uppg .txt{font-size:20px;line-height:1.5}.uppg .txt b{display:block}
+h2{margin:0 0 8px;font-size:22px}.tag{display:inline-block;background:var(--lg);color:var(--gron);font-weight:700;border-radius:999px;padding:2px 12px;font-size:15px;margin-bottom:8px}
+svg{width:100%;height:auto;display:block}
+.steg{margin-top:14px}.rad{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #EEE}
+.rad label{min-width:230px;font-weight:700}.rad input{font:inherit;width:130px;padding:6px 10px;border:2px solid #C9D9C8;border-radius:8px}
+.rad input:focus{outline:none;border-color:var(--gron)}.rad.ok input{border-color:var(--gron);background:var(--lg)}
+.rad.las{opacity:.45;pointer-events:none}
+.knapp{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;background:var(--gron);color:#fff}
+.knapp.tips{background:#fff;color:var(--gron);border:2px solid #C9D9C8}
+.fb{font-size:16px;min-height:22px;width:100%}.fb.fel{color:#B5503A}.fb.bra{color:var(--gron);font-weight:700}.fb.tip{color:var(--gra)}
+.svar{margin-top:12px;background:var(--lg);border:2px solid #A8C4A0;border-radius:10px;padding:10px 14px;display:none;font-weight:700}
+.hjalp{font-size:15px;color:var(--gra);margin-top:8px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="h"></i></div>
+<div><h1>Procent med blockmodellen</h1><p>Det hela är 100 % – dela i 10 – räkna delarna</p></div></header>
+<nav id="nav"></nav>
+<main><section class="kort uppg" id="uppg"></section>
+<section class="kort"><span class="tag" id="typ"></span><svg id="modell" viewBox="0 0 720 235"></svg>
+<div class="steg" id="steg"></div><div class="svar" id="svar"></div>
+<div class="hjalp">Skriv bara talet, till exempel 45. Inget sparas – sidan börjar om när du laddar om den.</div></section></main>
+<script>
+const UPPG = [{"grp": 1, "roll": "I par", "typ": "andel", "total": 40, "enhet": "elever", "enh": "elever", "delar": [["blå", 30], ["röd", 25], ["grön", 20], ["gul", 25]], "fr": ["Blå", "Röd", "Grön", "Gul"], "text": "Tabellen visar favoritfärgen hos 40 elever. Blå 30 %, röd 25 %, grön 20 % och gul 25 %.", "fraga": "Hur många elever har valt respektive färg?"}, {"grp": 1, "roll": "Själv", "typ": "andel", "total": 160, "enhet": "elever", "enh": "elever", "delar": [["hund", 45], ["katt", 30], ["häst", 15], ["kanin", 10]], "fr": ["Hund", "Katt", "Häst", "Kanin"], "text": "160 elever svarade på vilket djur de tycker bäst om. Hund 45 %, katt 30 %, häst 15 % och kanin 10 %.", "fraga": "Hur många elever har valt respektive djur?"}, {"grp": 2, "roll": "I par", "typ": "andel", "total": 300, "enhet": "glassar", "enh": "glassar", "delar": [["strut", 20], ["pinne", 45], ["bägare", 35]], "fr": ["a) Strutar", "b) Pinnglassar", "c) Bägare"], "text": "En glassbar säljer 300 glassar. Strut 20 %, pinnglass 45 % och bägare 35 %.", "fraga": "a) Hur många strutar?\nb) Hur många pinnglassar?\nc) Hur många bägare?"}, {"grp": 2, "roll": "Själv", "typ": "andel", "total": 400, "enhet": "djur", "enh": "djur", "delar": [["kor", 15], ["får", 60], ["grisar", 25]], "fr": ["a) Kor", "b) Får", "c) Grisar"], "text": "På en bondgård finns 400 djur. Kor 15 %, får 60 % och grisar 25 %.", "fraga": "a) Hur många kor?\nb) Hur många får?\nc) Hur många grisar?"}, {"grp": 3, "roll": "I par", "typ": "rabatt", "text": "Mira köper en skateboard som kostar 650 kr. Hon får 20 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar skateboarden med rabatt?", "sak": "skateboarden", "total": 650, "p": 20}, {"grp": 3, "roll": "Själv", "typ": "rabatt", "text": "Leo köper ett par skidor som kostar 1 250 kr. Han får 40 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar skidorna med rabatt?", "sak": "skidorna", "total": 1250, "p": 40}, {"grp": 4, "roll": "I par", "typ": "rabatt", "text": "Noor köper en mössa som kostar 160 kr. Hon får 5 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar mössan med rabatt?", "sak": "mössan", "total": 160, "p": 5}, {"grp": 4, "roll": "Själv", "typ": "rabatt", "text": "Samir köper en klocka som kostar 860 kr. Han får 5 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar klockan med rabatt?", "sak": "klockan", "total": 860, "p": 5}, {"grp": 5, "roll": "I par", "typ": "rabatt", "text": "Lina köper en spelkonsol som kostar 3 200 kr. Hon får 10 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar spelkonsolen med rabatt?", "sak": "spelkonsolen", "total": 3200, "p": 10}, {"grp": 5, "roll": "Själv", "typ": "rabatt", "text": "Familjen köper en tv som kostar 6 700 kr. De får 10 % rabatt.", "fraga": "a) Hur stor är rabatten i kronor?\nb) Vad kostar tv:n med rabatt?", "sak": "tv:n", "total": 6700, "p": 10}, {"grp": 6, "roll": "I par", "typ": "hoj", "text": "Ett pennfodral kostar 80 kr. Priset höjs med 10 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar pennfodralet efter prishöjningen?", "sak": "pennfodralet", "total": 80, "p": 10}, {"grp": 6, "roll": "Själv", "typ": "hoj", "text": "En fotboll kostar 250 kr. Priset höjs med 10 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar fotbollen efter prishöjningen?", "sak": "fotbollen", "total": 250, "p": 10}, {"grp": 7, "roll": "I par", "typ": "hoj", "text": "En biobiljett kostar 150 kr. Priset höjs med 20 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar biobiljetten efter prishöjningen?", "sak": "biobiljetten", "total": 150, "p": 20}, {"grp": 7, "roll": "Själv", "typ": "hoj", "text": "En flygbiljett kostar 1 350 kr. Priset höjs med 20 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar flygbiljetten efter prishöjningen?", "sak": "flygbiljetten", "total": 1350, "p": 20}, {"grp": 8, "roll": "I par", "typ": "hoj", "text": "En cykel kostar 2 600 kr. Priset höjs med 5 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar cykeln efter prishöjningen?", "sak": "cykeln", "total": 2600, "p": 5}, {"grp": 8, "roll": "Själv", "typ": "hoj", "text": "En soffa kostar 7 800 kr. Priset höjs med 5 %.", "fraga": "a) Hur stor är prishöjningen i kronor?\nb) Vad kostar soffan efter prishöjningen?", "sak": "soffan", "total": 7800, "p": 5}];
+const NAMN = {andel:[['frukter',['äpplen','päron','bananer','apelsiner']],['elever',['fotboll','simning','dans','innebandy']],['bilar',['röda','svarta','vita','blå']]],
+  rabatt:[['jackan','En jacka'],['cykeln','En cykel'],['spelet','Ett spel'],['lampan','En lampa'],['skorna','Ett par skor']],
+  hoj:[['busskortet','Ett busskort'],['hörlurarna','Ett par hörlurar'],['bollen','En boll'],['väskan','En väska'],['biljetten','En biljett']]};
+const FARG = ['#DCC3A5','#FDEBC4','#F6CFC6','#EEF0B5','#D6E6F2'];
+const f = n => (Math.round(n*100)/100).toLocaleString('sv-SE');
+let akt = 0, extraN = 0, st = {};
+
+function fragor(u){
+  const v = u.total/10;
+  if(u.typ==='andel') return u.delar.map((d,i)=>({lab:u.fr[i], svar:v*d[1]/10, enh:u.enh, p:d[1], namn:d[0]}));
+  const d = v*u.p/10, ny = u.typ==='rabatt' ? u.total-d : u.total+d;
+  return u.typ==='rabatt'
+    ? [{lab:'a) Rabatten i kronor', svar:d, enh:'kr', p:u.p}, {lab:'b) Pris med rabatt', svar:ny, enh:'kr', fel:d}]
+    : [{lab:'a) Prishöjningen i kronor', svar:d, enh:'kr', p:u.p}, {lab:'b) Pris efter höjningen', svar:ny, enh:'kr', fel:u.total-d}];
+}
+function delar(p){ const n=p/10; return n===1?'1 del':(Number.isInteger(n)?n+' delar':(n<1?'en halv del':f(n)+' delar')); }
+
+function visaNav(){
+  const nav = document.getElementById('nav'); nav.innerHTML='';
+  let grp=null;
+  UPPG.forEach((u,i)=>{
+    if(u.grp!==grp){ grp=u.grp; const g=document.createElement('span'); g.className='grp'; g.innerHTML='<b>'+grp+'</b>'; nav.appendChild(g); }
+    const b=document.createElement('button'); b.textContent={Tillsammans:'Uppgift','I par':'Par','Själv':'Själv'}[u.roll]; b.title='Uppgift '+u.grp+' · '+u.roll;
+    b.classList.add({Tillsammans:'r0','I par':'r1','Själv':'r2'}[u.roll]);
+    if(i===akt) b.classList.add('akt'); if(st[i]&&st[i].klar) b.classList.add('klar'); b.onclick=()=>{akt=i;visa();}; nav.lastChild.appendChild(b); });
+  const s=document.createElement('span'); s.className='sep'; nav.appendChild(s);
+  [['andel','Extra: andelar'],['rabatt','Extra: rabatt'],['hoj','Extra: prishöjning']].forEach(([t,l])=>{
+    const b=document.createElement('button'); b.textContent=l; if(akt==='x'+t) b.className='akt';
+    b.onclick=()=>{ nyExtra(t); }; nav.appendChild(b); });
+}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function nyExtra(t){
+  let u;
+  if(t==='andel'){
+    const [enh,namn]=rnd(NAMN.andel); const k=Math.random()<.5?3:4;
+    let ps; do{ ps=[]; let kvar=100; for(let i=0;i<k-1;i++){ const p=5*(1+Math.floor(Math.random()*Math.min(10,(kvar-5*(k-1-i))/5))); ps.push(p); kvar-=p;} ps.push(kvar);} while(ps.some(p=>p<5));
+    const total=rnd([40,60,80,120,140,160,200,240]);
+    const nm=namn.slice(0,k);
+    u={typ:'andel', total, enhet:enh, delar:nm.map((n,i)=>[n,ps[i]]), fr:nm.map(n=>n[0].toUpperCase()+n.slice(1)), enh,
+       text:`Det finns ${total} ${enh}: `+nm.map((n,i)=>`${n} ${ps[i]}\u00a0%`).join(', ')+'.', fraga:`Hur många ${enh} är det i varje grupp?`};
+  } else {
+    const [sak,Sak]=rnd(NAMN[t]); const p=rnd([5,10,15,20,25,30,40,50]);
+    const total=rnd([200,240,300,360,400,480,500,600,800,1200,1600,2000,2400,3000]);
+    u={typ:t,total,p,sak, text:`${Sak} kostar ${f(total)} kr. `+(t==='rabatt'?`Du får ${p}\u00a0% rabatt.`:`Priset höjs med ${p}\u00a0%.`),
+       fraga: t==='rabatt'?`a) Hur stor är rabatten i kronor?\nb) Vad kostar ${sak} med rabatt?`:`a) Hur stor är prishöjningen i kronor?\nb) Vad kostar ${sak} efter prishöjningen?`};
+  }
+  extraN++; akt='x'+t; st[akt]={u, tio:false, ok:[]}; visa();
+}
+
+function visa(){
+  visaNav();
+  const extra = typeof akt==='string'; const u = extra? st[akt].u : UPPG[akt];
+  if(!st[akt]) st[akt]={tio:false, ok:[]};
+  const el=document.getElementById('uppg');
+  if(extra){ el.innerHTML=`<span class="tag">Extra – nya tal</span><h2>Ny uppgift</h2><div class="txt">${u.text}${u.fraga.split('\n').map(s=>'<b>'+s+'</b>').join('')}</div>
+     <p><button class="knapp tips" id="ny">Ge mig en ny uppgift</button></p>`; document.getElementById('ny').onclick=()=>nyExtra(u.typ); }
+  else if(u.img) el.innerHTML=`<span class="tag">Uppgift ${u.grp} · tillsammans</span><img src="${u.img}" alt="Uppgift ${u.grp}">`;
+  else el.innerHTML=`<span class="tag ${u.roll==='I par'?'par':'sj'}">Uppgift ${u.grp} · ${u.roll.toLowerCase()}</span><h2>Uppgift ${u.grp}</h2><div class="txt">${u.text}${u.fraga.split('\n').map(s=>'<b>'+s+'</b>').join('')}</div>`;
+  document.getElementById('typ').textContent = {andel:'Andelar',rabatt:'Rabatt',hoj:'Prishöjning'}[u.typ];
+  const s=st[akt], fq=fragor(u), steg=document.getElementById('steg'); steg.innerHTML='';
+  const rader=[{lab:'Hur mycket är 10 %?', svar:u.total/10, enh:(u.typ==='andel'?u.enh:'kr'), tio:true}].concat(fq);
+  rader.forEach((q,i)=>{
+    const ok = i===0 ? s.tio : s.ok[i-1];
+    const d=document.createElement('div'); d.className='rad'+(ok?' ok':'')+(i>0&&!s.tio?' las':'');
+    d.innerHTML=`<label>${q.lab}</label><input inputmode="decimal" ${ok?'value="'+f(q.svar)+'" readonly':''}> <span>${q.enh}</span>
+      <button class="knapp">Rätta</button><button class="knapp tips">Tips</button><div class="fb"></div>`;
+    const inp=d.querySelector('input'), fb=d.querySelector('.fb'), [br,bt]=d.querySelectorAll('button');
+    const ratta=()=>{ const x=parseFloat(inp.value.replace(/\s|kr|st/g,'').replace(',','.'));
+      if(isNaN(x)){ fb.className='fb fel'; fb.textContent='Skriv ett tal.'; return; }
+      if(Math.abs(x-q.svar)<1e-6){ if(i===0) s.tio=true; else s.ok[i-1]=true;
+        s.klar = s.tio && fq.every((_,k)=>s.ok[k]); visa(); return; }
+      fb.className='fb fel';
+      if(q.tio) fb.textContent='Inte riktigt. Dela det hela, '+f(u.total)+', i 10 lika delar.';
+      else if(q.p && Math.abs(x-q.p)<1e-6) fb.textContent='Procent är inte antal. '+q.p+' % är '+delar(q.p)+' i blocket.';
+      else if(q.fel!==undefined && Math.abs(x-q.fel)<1e-6) fb.textContent = u.typ==='rabatt' ? 'Det där är rabatten. Dra bort den från priset '+f(u.total)+' kr.' : 'Priset höjs. Lägg till prishöjningen i stället för att dra bort.';
+      else fb.textContent='Inte riktigt. Titta i blocket och försök igen.';
+    };
+    br.onclick=ratta; inp.onkeydown=e=>{ if(e.key==='Enter') ratta(); };
+    bt.onclick=()=>{ fb.className='fb tip'; const v=u.total/10;
+      if(q.tio) fb.textContent='Det hela är 100 % = '+f(u.total)+'. Dela med 10.';
+      else if(q.p) fb.textContent=q.p+' % är '+delar(q.p)+'. En del är '+f(v)+'.'+(q.p%10?' En halv del är '+f(v/2)+'.':'');
+      else fb.textContent = u.typ==='rabatt' ? 'Dra bort rabatten: '+f(u.total)+' − rabatten.' : 'Lägg till höjningen: '+f(u.total)+' + höjningen.'; };
+    steg.appendChild(d);
+  });
+  const sv=document.getElementById('svar');
+  if(s.klar){ sv.style.display='block'; sv.innerHTML='Bra jobbat! Alla svar är rätt. '+(extra?'Tryck på "Ge mig en ny uppgift".':(akt<UPPG.length-1?'<button class="knapp" id="nasta">Nästa uppgift →</button>':'Du har gjort alla uppgifter!'));
+    const nb=document.getElementById('nasta'); if(nb) nb.onclick=()=>{akt++; visa(); window.scrollTo(0,0);}; } else sv.style.display='none';
+  rita(u,s);
+  const forsta=[...steg.querySelectorAll('.rad:not(.ok):not(.las) input')][0]; if(forsta) forsta.focus();
+}
+
+function rita(u,s){
+  const svg=document.getElementById("modell"), U=52, X=20, Y=66, H=56, v=u.total/10;
+  let o=`<defs><pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#E07A5F"/></pattern></defs>`;
+  const T=(x,y,t,opt='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Calibri,Arial" ${opt}>${t}</text>`;
+  const brace=(x1,x2,y,ned)=>{ const m=(x1+x2)/2, d=ned?10:-10; return `<path d="M${x1} ${y} q0 ${d} 8 ${d} H${m-8} q8 0 8 ${d} q0 ${-d} 8 ${-d} H${x2-8} q8 0 8 ${-d}" fill="none" stroke="#2F3E2E" stroke-width="2"/>`; };
+  const bitar=(a,b,fill,stroke,dash)=>{ let r='',x=a; while(x<b-1e-9){ const nx=Math.min(Math.floor(x+1e-9)+1,b), w=(nx-x)*U;
+      r+=`<rect x="${X+x*U}" y="${Y}" width="${w}" height="${H}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/>`;
+      r+=T(X+x*U+w/2, Y+H/2+6, f(v*(nx-x)), `font-size="${w<U-1?13:16}" font-weight="700" fill="${fill.startsWith('url')?'#B5503A':'#2F3E2E'}"`); x=nx; } return r; };
+  o+=brace(X,X+10*U,Y-6,false)+T(X+5*U,Y-30,f(u.total)+' '+(u.typ==='andel'?u.enhet:'kr'),'font-size="20" font-weight="700" fill="#2F3E2E"');
+  if(!s.tio){ o+=`<rect x="${X}" y="${Y}" width="${10*U}" height="${H}" fill="#fff" stroke="#5B8C5A" stroke-width="2"/>`+T(X+5*U,Y+H/2+7,'100 %','font-size="20" fill="#7A8576"');
+    o+=T(X+5*U,Y+H+40,'Hur mycket är en tiondel?','font-size="17" fill="#7A8576"'); }
+  else {
+    o+=bitar(0,10,'#E3EEDC','#5B8C5A');
+    if(u.typ==='andel'){ let a=0; u.delar.forEach((d,i)=>{ const b=a+d[1]/10; if(s.ok[i]){ o+=bitar(a,b,FARG[i%5],'#5B8C5A');
+          o+=brace(X+a*U+2,X+b*U-2,Y+H+6,true)+T(X+(a+b)/2*U,Y+H+36,f(v*d[1]/10),'font-size="17" font-weight="700" fill="#2F3E2E"')+T(X+(a+b)/2*U,Y+H+56,d[0],'font-size="14" fill="#7A8576"'); } a=b; });
+      // rester av halva block
+      let a2=0; u.delar.forEach((d,i)=>{ const b=a2+d[1]/10; if(s.ok[i] && b%1 && !s.ok[i+1]) o+=bitar(b,Math.ceil(b),'#E3EEDC','#5B8C5A'); a2=b; });
+    } else {
+      const n=u.p/10, d=v*n;
+      if(u.typ==='rabatt'){
+        if(s.ok[0]){ if((10-n)%1) o+=bitar(Math.floor(10-n),10-n,'#E3EEDC','#5B8C5A'); o+=bitar(10-n,10,'url(#ht)','#E07A5F',true);
+          o+=brace(X+(10-n)*U+2,X+10*U-2,Y+H+6,true)+T(X+(10-n/2)*U,Y+H+36,'−'+f(d)+' kr','font-size="17" font-weight="700" fill="#B5503A"')+T(X+(10-n/2)*U,Y+H+56,'rabatt','font-size="14" fill="#7A8576"'); }
+        if(s.ok[1]) o+=brace(X+2,X+(10-n)*U-2,Y+H+6,true)+T(X+(10-n)/2*U,Y+H+36,f(u.total-d)+' kr','font-size="17" font-weight="700" fill="#5B8C5A"')+T(X+(10-n)/2*U,Y+H+56,'nytt pris','font-size="14" fill="#7A8576"');
+      } else {
+        if(s.ok[0]){ o+=bitar(10,10+n,'#FDEBC4','#F2C14E',true); o+=brace(X+10*U+2,X+(10+n)*U-2,Y+H+6,true)+T(X+(10+n/2)*U,Y+H+36,'+'+f(d)+' kr','font-size="17" font-weight="700" fill="#B07D12"'); }
+        if(s.ok[1]) o+=brace(X+2,X+(10+n)*U-2,Y+H+62,true)+T(X+(10+n)/2*U,Y+H+92,f(u.total+d)+' kr  (nytt pris)','font-size="17" font-weight="700" fill="#5B8C5A"');
+      }
+    }
+  }
+  svg.innerHTML=o;
+}
+visa();
+</script></body></html>
