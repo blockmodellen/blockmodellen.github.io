@@ -123,7 +123,8 @@ var K={"iv": "oHoBgUsRLxnBroGK", "data": "2dlnIGmV/xc/ExhrcN7+f0BnvlAgEldCKvRjkJ
 var $=function(s){return document.querySelector(s)},app=$("#larare");
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-async function las(p){var e=new TextEncoder(),bas=await crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveKey"]);
+async function las(p){try{return await las0(p)}catch(x){var q=String(p).toLowerCase().replace(/\s+/g,"");if(q===p)throw x;return await las0(q)}}
+async function las0(p){var e=new TextEncoder(),bas=await crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveKey"]);
  var dk=await Promise.any(K.nycklar.map(async function(n){var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(n.salt),iterations:n.iter,hash:"SHA-256"},bas,{name:"AES-GCM",length:256},false,["decrypt"]);
   return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(n.iv)},k,b64(n.nyckel))}));
  var nk=await crypto.subtle.importKey("raw",dk,"AES-GCM",false,["decrypt"]);
@@ -139,7 +140,8 @@ function kopiera(u){var t=$(".kopierad");function ok(){t.classList.add("syns");s
  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Kopiera länken:",u)});else prompt("Kopiera länken:",u)}
 
 var FN="ms";try{FN=sessionStorage.getItem("bm-fler")||"ms"}catch(x){}
-async function flerOppna(p){var e=new TextEncoder(),bas=await crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveKey"]);
+async function flerOppna(p){try{return await fler0(p)}catch(x){var q=String(p).toLowerCase().replace(/\s+/g,"");if(q===p)throw x;return await fler0(q)}}
+async function fler0(p){var e=new TextEncoder(),bas=await crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveKey"]);
  var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(F.salt),iterations:F.iter,hash:"SHA-256"},bas,{name:"AES-GCM",length:256},false,["decrypt"]);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(F.iv)},k,b64(F.data))))}
 function flerLas(){return '<section id="fler"><div class="las fl-las"><h2>Fler uppgifter</h2><p>Typuppgifter för åk 4–6 och 7–9 med exempel, elevblad och facit. Öppnas med lösenord.</p><form><input type="password" autocomplete="off" aria-label="Lösenord till Fler uppgifter" placeholder="Lösenord"><button>Öppna</button></form><p class="fel" role="alert"></p></div></section>'}
